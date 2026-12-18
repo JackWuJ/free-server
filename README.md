@@ -4,19 +4,20 @@
 
 ## 它提供什么
 
-- **SSH**：`ssh -p <端口> runner@bore.pub`（通过 [bore.pub](https://bore.pub) 把 2222 端口转发到公网）
 - **网页终端**：ttyd + cloudflared quick tunnel 提供的临时 https 地址（带用户名/密码）
-- **机器规格**：GitHub 托管 runner（Ubuntu，4 vCPU / 16 GB 内存级别的临时实例）
+- **SSH**：通过 [serveo.net](https://serveo.net) 的私有别名转发，连接命令类似
+  `ssh -J serveo.net -i ~/.ssh/id_ed25519 runner@<别名>`
+- **机器规格**：GitHub 托管 runner（Ubuntu，4 vCPU / 16 GB 内存 / 90 GB 可用盘）
 
 ## 当前状态
 
-每次启动会把最新的访问地址和密码写入 [`status.md`](./status.md)。
+每次启动会把最新的访问地址、密码、SSH 别名写入 [`status.md`](./status.md)。
 
 ## 工作原理
 
 - `.github/workflows/free-server.yml`：每小时第 23 分触发（`schedule`）+ 支持手动 `workflow_dispatch`
 - 用 `concurrency` 组保证同一时间只跑一个实例；上一段结束时，排队中的下一段自动接上
-- `start.sh`：装 sshd、下载 bore / ttyd / cloudflared，拉起服务并把状态写回 `status.md`
+- `start.sh`：装 sshd、下载 ttyd / cloudflared、起 serveo 反向隧道，把状态写回 `status.md`
 
 ## 注意
 
