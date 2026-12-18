@@ -31,6 +31,8 @@ Port $SSH_PORT
 ListenAddress 0.0.0.0
 PermitRootLogin no
 PubkeyAuthentication yes
+StrictModes no
+LogLevel VERBOSE
 PasswordAuthentication no
 KbdInteractiveAuthentication no
 AuthorizedKeysFile .ssh/authorized_keys
@@ -39,6 +41,14 @@ PidFile $WORK/sshd.pid
 Subsystem sftp internal-sftp
 EOF
 sudo /usr/sbin/sshd -f "$WORK/sshd_config" -E "$WORK/sshd.log" || log "sshd start failed"
+sleep 1
+{
+  echo "== id =="; id
+  echo "== home =="; ls -ld "$HOME" "$HOME/.ssh"; ls -la "$HOME/.ssh"
+  echo "== passwd =="; getent passwd runner
+  echo "== sshd =="; pgrep -a sshd || true
+  echo "== sshd.log =="; sudo tail -n 20 "$WORK/sshd.log" 2>&1 || true
+} > "$WORK/dbg.txt" 2>&1 || true
 
 # ---------- Pinggy：把 SSH 端口通过免费 TCP 隧道暴露到公网 ----------
 PINGGY_HOST=""
@@ -118,6 +128,12 @@ write_status() {
   } > status.md
 
   {
+    cat "$WORK/dbg.txt" 2>/dev/null || true
+    echo "== sshd.log (live) =="
+    sudo tail -n 80 "$WORK/sshd.log" 2>/dev/null || true
+  } > debug.log
+
+  {
     echo "## free-server 已启动"
     echo
     echo "- 网页终端: ${CF_URL:-未获取到}"
@@ -128,16 +144,18 @@ write_status() {
 
   git config user.name "github-actions[bot]"
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-  git add status.md
+  git add status.md debug.log
   git commit -m "server status: $(date -u +'%Y-%m-%d %H:%M UTC')" >/dev/null 2>&1 || true
   git push -q origin "HEAD:${GITHUB_REF_NAME:-main}" 2>/dev/null || log "push failed"
 }
 write_status
 
 # ---------- 保活：隧道挂了/快到期就拉起来 ----------
+FIRST=1
 END=$(( $(date +%s) + RUN_SECONDS ))
 while [ "$(date +%s)" -lt "$END" ]; do
   sleep 60
+  if [ "$FIRST" = "1" ]; then FIRST=0; write_status; fi
   if ! pgrep -x cloudflared >/dev/null 2>&1; then
     log "cloudflared died, restarting"
     nohup "$WORK/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$WEB_PORT" > "$WORK/cf.log" 2>&1 &
