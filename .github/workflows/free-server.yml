@@ -1,0 +1,24 @@
+name: free-server
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: free-server
+  cancel-in-progress: false
+
+jobs:
+  server:
+    name: 临时免费服务器
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+      - name: 启动服务
+        run: bash start.sh
