@@ -20,17 +20,17 @@ Server listening on 0.0.0.0 port 2222.
 LISTEN 0      128          0.0.0.0:8080       0.0.0.0:*    users:(("ttyd",pid=2226,fd=12))      
 LISTEN 0      128          0.0.0.0:2222       0.0.0.0:*                                         
 == procs ==
-2212 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
 2226 /tmp/free-server/ttyd -p 8080 -c jack:31214ba4634b1cfa -W -t fontSize 15 bash
 2232 /tmp/free-server/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
+3223 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
 == pinggy.log ==
 Pseudo-terminal will not be allocated because stdin is not a terminal.
 Warning: Permanently added '[a.pinggy.io]:443' (RSA) to the list of known hosts.
-Allocated port 7 for remote forward to localhost:2222
+Allocated port 2 for remote forward to localhost:2222
 You are not authenticated.
 Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
-tcp://bbifw-20-55-145-146.run.pinggy-free.link:34941
-RB: 1465, SB: 1082, TC: 1, AC: 1               RB: 1513, SB: 1574, TC: 1, AC: 1               RB: 1573, SB: 1618, TC: 1, AC: 1               RB: 1641, SB: 1618, TC: 1, AC: 1               RB: 2089, SB: 2714, TC: 1, AC: 1               RB: 2201, SB: 2758, TC: 1, AC: 1               RB: 2389, SB: 2830, TC: 1, AC: 1               RB: 2521, SB: 3318, TC: 1, AC: 0               == sshd.log (live) ==
+tcp://mkynn-20-55-145-146.run.pinggy-free.link:33595
+== sshd.log (live) ==
 Server listening on 0.0.0.0 port 2222.
 Connection from 127.0.0.1 port 56256 on 127.0.0.1 port 2222 rdomain ""
 Accepted key ED25519 SHA256:YzMOwB2us53PUKfUkf4g3dvNPaQ3sKJECq5h5UeXqeY found at /home/runner/.ssh/authorized_keys:1
