@@ -9,6 +9,7 @@ WEB_USER="jack"
 WEB_PASS="$(openssl rand -hex 8)"
 RUN_SECONDS=$((5 * 3600 + 30 * 60))   # 每段约 5.5 小时
 PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFuv9GSeBvY52QiAAsGzPvGryqjx77Y1xRax2wUPq1Tu JackWuJ"
+SSH_ALIAS="js-$(openssl rand -hex 8)"
 
 WORK=/tmp/free-server
 mkdir -p "$WORK"
@@ -40,13 +41,23 @@ Subsystem sftp internal-sftp
 EOF
 sudo /usr/sbin/sshd -f "$WORK/sshd_config" -E "$WORK/sshd.log" || log "sshd start failed"
 
-# ---------- bore：把 SSH 端口映射到公网 bore.pub ----------
-if [ ! -x "$WORK/bore" ]; then
-  log "downloading bore ..."
-  curl -fsSL -o "$WORK/bore.tgz" https://github.com/ekzhang/bore/releases/download/v0.6.0/bore-v0.6.0-x86_64-unknown-linux-musl.tar.gz \
-    && tar -xzf "$WORK/bore.tgz" -C "$WORK"
-fi
-nohup "$WORK/bore" local "$SSH_PORT" --to bore.pub > "$WORK/bore.log" 2>&1 &
+# ---------- serveo：把 SSH 端口通过私有别名暴露出去 ----------
+# 本机连接方式: ssh -J serveo.net runner@<SSH_ALIAS>
+start_serveo() {
+  nohup ssh -NT \
+    -o StrictHostKeyChecking=no \
+    -o UserKnownHostsFile=/dev/null \
+    -o ExitOnForwardFailure=yes \
+    -o ServerAliveInterval=30 \
+    -o ServerAliveCountMax=3 \
+    -R "${SSH_ALIAS}:22:localhost:${SSH_PORT}" serveo.net > "$WORK/serveo.log" 2>&1 &
+  sleep 8
+}
+start_serveo
+SERVEO_OK=0
+pgrep -f "serveo.net" >/dev/null 2>&1 && SERVEO_OK=1
+log "SERVEO_OK=$SERVEO_OK alias=$SSH_ALIAS"
+cat "$WORK/serveo.log" 2>/dev/null | tail -n 5
 
 # ---------- ttyd：网页终端 ----------
 if [ ! -x "$WORK/ttyd" ]; then
@@ -64,22 +75,14 @@ if [ ! -x "$WORK/cloudflared" ]; then
 fi
 nohup "$WORK/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$WEB_PORT" > "$WORK/cf.log" 2>&1 &
 
-# ---------- 等隧道地址就绪 ----------
-BORE_PORT=""
-for i in $(seq 1 40); do
-  BORE_PORT=$(grep -oE 'bore\.pub:[0-9]+' "$WORK/bore.log" | head -n1 | cut -d: -f2 || true)
-  [ -n "$BORE_PORT" ] && break
-  sleep 2
-done
-
+# ---------- 等 cloudflared 地址就绪 ----------
 CF_URL=""
-for i in $(seq 1 40); do
+for i in $(seq 1 45); do
   CF_URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$WORK/cf.log" | head -n1 || true)
   [ -n "$CF_URL" ] && break
   sleep 2
 done
-
-log "BORE_PORT=$BORE_PORT CF_URL=$CF_URL"
+log "CF_URL=$CF_URL"
 
 # ---------- 写状态并推回仓库 ----------
 write_status() {
@@ -94,10 +97,10 @@ write_status() {
     echo "| 网页终端 | ${CF_URL:-未获取到} |"
     echo "| 用户名 | \`$WEB_USER\` |"
     echo "| 密码 | \`$WEB_PASS\` |"
-    echo "| SSH | \`ssh -p ${BORE_PORT:-未获取到} runner@bore.pub\` |"
+    echo "| SSH 别名 | \`$SSH_ALIAS\` |"
+    echo "| SSH 命令 | \`ssh -J serveo.net -i ~/.ssh/id_ed25519 runner@$SSH_ALIAS\` |"
     echo "| 机器 | $(nproc) vCPU · $(free -h | awk '/Mem:/{print $2}') 内存 · $(df -h / | awk 'NR==2{print $4}') 可用磁盘 |"
     echo
-    echo "> SSH 使用你本机的私钥 \`~/.ssh/id_ed25519\`；首次连接可加 \`-o StrictHostKeyChecking=no\`。"
     echo "> 这是临时的免费沙盒，每段约 5.5 小时后自动换新，请不要存放重要数据。"
   } > status.md
 
@@ -107,7 +110,7 @@ write_status() {
     echo "- 网页终端: ${CF_URL:-未获取到}"
     echo "- 用户名: $WEB_USER"
     echo "- 密码: $WEB_PASS"
-    echo "- SSH: ssh -p ${BORE_PORT:-未获取到} runner@bore.pub"
+    echo "- SSH: ssh -J serveo.net -i ~/.ssh/id_ed25519 runner@$SSH_ALIAS"
   } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 
   git config user.name "github-actions[bot]"
@@ -129,11 +132,9 @@ while [ "$(date +%s)" -lt "$END" ]; do
     CF_URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$WORK/cf.log" | head -n1 || true)
     write_status
   fi
-  if ! pgrep -x bore >/dev/null 2>&1; then
-    log "bore died, restarting"
-    nohup "$WORK/bore" local "$SSH_PORT" --to bore.pub > "$WORK/bore.log" 2>&1 &
-    sleep 6
-    BORE_PORT=$(grep -oE 'bore\.pub:[0-9]+' "$WORK/bore.log" | head -n1 | cut -d: -f2 || true)
+  if ! pgrep -f "serveo.net" >/dev/null 2>&1; then
+    log "serveo died, restarting"
+    start_serveo
     write_status
   fi
 done
