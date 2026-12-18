@@ -166,21 +166,6 @@ END=$(( $(date +%s) + RUN_SECONDS ))
 while [ "$(date +%s)" -lt "$END" ]; do
   sleep 60
   if [ "$FIRST" = "1" ]; then FIRST=0; write_status; fi
-  # 每分钟把 sshd/pinggy 诊断刷新到仓库（有变化才提交）
-  {
-    cat "$WORK/dbg.txt" 2>/dev/null || true
-    echo "== listen =="
-    ss -ltnp 2>/dev/null | grep -E ':(2222|8080)\b' || true
-    echo "== procs =="
-    pgrep -af 'pinggy|cloudflared|ttyd' || true
-    echo "== pinggy.log =="
-    tail -n 30 "$WORK/pinggy.log" 2>/dev/null || true
-    echo "== sshd.log (live) =="
-    sudo tail -n 200 "$WORK/sshd.log" 2>/dev/null || true
-  } > debug.log
-  if ! git diff --quiet -- debug.log 2>/dev/null; then
-    git add debug.log && git commit -m "debug: refresh $(date -u +'%H:%M UTC')" >/dev/null 2>&1 && git push -q origin "HEAD:${GITHUB_REF_NAME:-main}" 2>/dev/null || true
-  fi
   if ! pgrep -x cloudflared >/dev/null 2>&1; then
     log "cloudflared died, restarting"
     nohup "$WORK/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$WEB_PORT" > "$WORK/cf.log" 2>&1 &
