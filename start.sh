@@ -9,7 +9,6 @@ WEB_USER="jack"
 WEB_PASS="$(openssl rand -hex 8)"
 RUN_SECONDS=$((5 * 3600 + 30 * 60))   # 每段约 5.5 小时
 PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFuv9GSeBvY52QiAAsGzPvGryqjx77Y1xRax2wUPq1Tu JackWuJ"
-SSH_ALIAS="js-$(openssl rand -hex 8)"
 
 WORK=/tmp/free-server
 mkdir -p "$WORK"
@@ -41,23 +40,33 @@ Subsystem sftp internal-sftp
 EOF
 sudo /usr/sbin/sshd -f "$WORK/sshd_config" -E "$WORK/sshd.log" || log "sshd start failed"
 
-# ---------- serveo：把 SSH 端口通过私有别名暴露出去 ----------
-# 本机连接方式: ssh -J serveo.net runner@<SSH_ALIAS>
-start_serveo() {
-  nohup ssh -NT \
+# ---------- Pinggy：把 SSH 端口通过免费 TCP 隧道暴露到公网 ----------
+PINGGY_HOST=""
+PINGGY_PORT=""
+PINGGY_STARTED=0
+
+start_pinggy() {
+  pkill -f "tcp@a.pinggy.io" >/dev/null 2>&1 || true
+  nohup ssh -p 443 \
     -o StrictHostKeyChecking=no \
     -o UserKnownHostsFile=/dev/null \
     -o ExitOnForwardFailure=yes \
     -o ServerAliveInterval=30 \
     -o ServerAliveCountMax=3 \
-    -R "${SSH_ALIAS}:22:localhost:${SSH_PORT}" serveo.net > "$WORK/serveo.log" 2>&1 &
-  sleep 8
+    -o BatchMode=yes \
+    -R0:localhost:${SSH_PORT} tcp@a.pinggy.io > "$WORK/pinggy.log" 2>&1 < /dev/null &
+  PINGGY_STARTED=$(date +%s)
+  sleep 10
+  local addr
+  addr=$(grep -aoE 'tcp://[A-Za-z0-9.-]+:[0-9]+' "$WORK/pinggy.log" | head -n1 | sed 's#tcp://##' || true)
+  if [ -n "$addr" ]; then
+    PINGGY_HOST=${addr%:*}
+    PINGGY_PORT=${addr##*:}
+  fi
+  log "PINGGY=$PINGGY_HOST:$PINGGY_PORT"
+  tail -n 3 "$WORK/pinggy.log" 2>/dev/null || true
 }
-start_serveo
-SERVEO_OK=0
-pgrep -f "serveo.net" >/dev/null 2>&1 && SERVEO_OK=1
-log "SERVEO_OK=$SERVEO_OK alias=$SSH_ALIAS"
-cat "$WORK/serveo.log" 2>/dev/null | tail -n 5
+start_pinggy
 
 # ---------- ttyd：网页终端 ----------
 if [ ! -x "$WORK/ttyd" ]; then
@@ -90,17 +99,21 @@ write_status() {
     echo "<!-- freeserver-status -->"
     echo "# free-server 状态"
     echo
-    echo "> 更新时间：$(date -u +'%Y-%m-%d %H:%M') UTC（每次启动自动更新）"
+    echo "> 更新时间：$(date -u +'%Y-%m-%d %H:%M') UTC（每次启动/隧道重连自动更新）"
     echo
     echo "| 项目 | 值 |"
     echo "|---|---|"
     echo "| 网页终端 | ${CF_URL:-未获取到} |"
     echo "| 用户名 | \`$WEB_USER\` |"
     echo "| 密码 | \`$WEB_PASS\` |"
-    echo "| SSH 别名 | \`$SSH_ALIAS\` |"
-    echo "| SSH 命令 | \`ssh -J serveo.net -i ~/.ssh/id_ed25519 runner@$SSH_ALIAS\` |"
+    if [ -n "$PINGGY_HOST" ]; then
+      echo "| SSH | \`ssh -p $PINGGY_PORT -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@$PINGGY_HOST\` |"
+    else
+      echo "| SSH | 未获取到（查看 Actions 日志） |"
+    fi
     echo "| 机器 | $(nproc) vCPU · $(free -h | awk '/Mem:/{print $2}') 内存 · $(df -h / | awk 'NR==2{print $4}') 可用磁盘 |"
     echo
+    echo "> 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。"
     echo "> 这是临时的免费沙盒，每段约 5.5 小时后自动换新，请不要存放重要数据。"
   } > status.md
 
@@ -110,7 +123,7 @@ write_status() {
     echo "- 网页终端: ${CF_URL:-未获取到}"
     echo "- 用户名: $WEB_USER"
     echo "- 密码: $WEB_PASS"
-    echo "- SSH: ssh -J serveo.net -i ~/.ssh/id_ed25519 runner@$SSH_ALIAS"
+    echo "- SSH: ssh -p $PINGGY_PORT -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@$PINGGY_HOST"
   } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 
   git config user.name "github-actions[bot]"
@@ -121,7 +134,7 @@ write_status() {
 }
 write_status
 
-# ---------- 保活：隧道挂了就拉起来 ----------
+# ---------- 保活：隧道挂了/快到期就拉起来 ----------
 END=$(( $(date +%s) + RUN_SECONDS ))
 while [ "$(date +%s)" -lt "$END" ]; do
   sleep 60
@@ -132,9 +145,9 @@ while [ "$(date +%s)" -lt "$END" ]; do
     CF_URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$WORK/cf.log" | head -n1 || true)
     write_status
   fi
-  if ! pgrep -f "serveo.net" >/dev/null 2>&1; then
-    log "serveo died, restarting"
-    start_serveo
+  if ! pgrep -f "tcp@a.pinggy.io" >/dev/null 2>&1 || [ $(( $(date +%s) - PINGGY_STARTED )) -gt 3000 ]; then
+    log "restarting pinggy (alive check / 50min rotation)"
+    start_pinggy
     write_status
   fi
 done
