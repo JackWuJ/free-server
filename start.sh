@@ -25,6 +25,9 @@ mkdir -p "$HOME/.ssh"; chmod 700 "$HOME/.ssh"
 grep -qxF "$PUBKEY" "$HOME/.ssh/authorized_keys" 2>/dev/null || echo "$PUBKEY" >> "$HOME/.ssh/authorized_keys"
 chmod 600 "$HOME/.ssh/authorized_keys"
 sudo mkdir -p /run/sshd
+# GitHub 的 runner 账号在 /etc/shadow 里是锁定状态（密码字段 ! 开头），sshd 会报 "account is locked" 直接拒绝公钥登录，先解锁成 *（无密码，仅允许公钥）
+sudo usermod -U runner >/dev/null 2>&1 || true
+sudo sed -i -E 's/^runner:!/runner:*/' /etc/shadow 2>/dev/null || true
 sudo ssh-keygen -A >/dev/null 2>&1 || true
 cat > "$WORK/sshd_config" <<EOF
 Port $SSH_PORT
@@ -46,6 +49,7 @@ sleep 1
   echo "== id =="; id
   echo "== home =="; ls -ld "$HOME" "$HOME/.ssh"; ls -la "$HOME/.ssh"
   echo "== passwd =="; getent passwd runner
+  echo "== shadow =="; sudo grep '^runner:' /etc/shadow | cut -d: -f1,2
   echo "== sshd =="; pgrep -a sshd || true
   echo "== sshd.log =="; sudo tail -n 20 "$WORK/sshd.log" 2>&1 || true
 } > "$WORK/dbg.txt" 2>&1 || true
