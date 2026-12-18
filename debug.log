@@ -16,3 +16,11 @@ runner:x:1001:1001::/home/runner:/bin/bash
 Server listening on 0.0.0.0 port 2222.
 == sshd.log (live) ==
 Server listening on 0.0.0.0 port 2222.
+Connection from 127.0.0.1 port 52596 on 127.0.0.1 port 2222 rdomain ""
+User runner not allowed because account is locked
+Connection closed by invalid user runner 127.0.0.1 port 52596 [preauth]
+srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+Connection from 127.0.0.1 port 52600 on 127.0.0.1 port 2222 rdomain ""
+User runner not allowed because account is locked
+Connection closed by invalid user runner 127.0.0.1 port 52600 [preauth]
+srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
