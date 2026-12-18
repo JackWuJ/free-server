@@ -1,0 +1,18 @@
+== id ==
+uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),111(docker),999(systemd-journal)
+== home ==
+drwxr-x--- 12 runner runner 4096 Dec 18 09:48 /home/runner
+drwx------  2 runner runner 4096 Dec 18 09:48 /home/runner/.ssh
+total 12
+drwx------  2 runner runner 4096 Dec 18 09:48 .
+drwxr-x--- 12 runner runner 4096 Dec 18 09:48 ..
+-rw-------  1 runner runner   89 Dec 18 09:48 authorized_keys
+== passwd ==
+runner:x:1001:1001::/home/runner:/bin/bash
+== sshd ==
+1323 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+2302 sshd: /usr/sbin/sshd -f /tmp/free-server/sshd_config -E /tmp/free-server/sshd.log [listener] 0 of 10-100 startups
+== sshd.log ==
+Server listening on 0.0.0.0 port 2222.
+== sshd.log (live) ==
+Server listening on 0.0.0.0 port 2222.
