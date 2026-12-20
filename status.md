@@ -1,14 +1,14 @@
 <!-- freeserver-status -->
 # free-server 状态
 
-> 更新时间：2026-12-20 06:29 UTC（每次启动/隧道重连自动更新）
+> 更新时间：2026-12-20 06:59 UTC（每次启动/隧道重连自动更新）
 
 | 项目 | 值 |
 |---|---|
-| 网页终端 | https://midnight-sorted-conducted-sessions.trycloudflare.com |
+| 网页终端 | https://calibration-interest-module-utah.trycloudflare.com |
 | 用户名 | `jack` |
-| 密码 | `b5e47b8573504804` |
-| SSH | `ssh -p 35767 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@pbixr-130-131-101-176.run.pinggy-free.link` |
+| 密码 | `d4c8596f06c97878` |
+| SSH | `ssh -p 43121 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@otsaj-9-169-199-243.run.pinggy-free.link` |
 | 机器 | 4 vCPU · 15Gi 内存 · 86G 可用磁盘 |
 
 > 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。
