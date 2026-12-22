@@ -1,15 +1,15 @@
 <!-- freeserver-status -->
 # free-server 状态
 
-> 更新时间：2026-12-22 00:27 UTC（每次启动/隧道重连自动更新）
+> 更新时间：2026-12-22 01:39 UTC（每次启动/隧道重连自动更新）
 
 | 项目 | 值 |
 |---|---|
-| 网页终端 | https://discounts-drew-harry-simpsons.trycloudflare.com |
+| 网页终端 | https://medieval-folding-basename-readily.trycloudflare.com |
 | 用户名 | `jack` |
-| 密码 | `fc0f2ca99d347d56` |
-| SSH | `ssh -p 37541 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@xbswj-20-55-223-101.run.pinggy-free.link` |
-| 机器 | 4 vCPU · 15Gi 内存 · 86G 可用磁盘 |
+| 密码 | `d489757289b525ab` |
+| SSH | `ssh -p 40599 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@onowu-3-42-157-130.run.pinggy-free.link` |
+| 机器 | 4 vCPU · 15Gi 内存 · 90G 可用磁盘 |
 
 > 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。
 > 这是临时的免费沙盒，每段约 5.5 小时后自动换新，请不要存放重要数据。
