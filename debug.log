@@ -20,15 +20,25 @@ Server listening on 0.0.0.0 port 2222.
 LISTEN 0      128          0.0.0.0:2222       0.0.0.0:*                                         
 LISTEN 0      128          0.0.0.0:8080       0.0.0.0:*    users:(("ttyd",pid=2173,fd=12))      
 == procs ==
-2153 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
 2173 /tmp/free-server/ttyd -p 8080 -c jack:2e5c45a50402def7 -W -t fontSize 15 bash
 2180 /tmp/free-server/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
+3087 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
 == pinggy.log ==
 Pseudo-terminal will not be allocated because stdin is not a terminal.
 Warning: Permanently added '[a.pinggy.io]:443' (RSA) to the list of known hosts.
-Allocated port 7 for remote forward to localhost:2222
+Allocated port 3 for remote forward to localhost:2222
 You are not authenticated.
 Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
-tcp://gmfir-4-155-199-142.run.pinggy-free.link:43965
+tcp://kwswl-4-155-199-142.run.pinggy-free.link:34285
 == sshd.log (live) ==
 Server listening on 0.0.0.0 port 2222.
+Connection from 127.0.0.1 port 38080 on 127.0.0.1 port 2222 rdomain ""
+kex_exchange_identification: client sent invalid protocol identifier "GET / HTTP/1.1"
+banner exchange: Connection from 127.0.0.1 port 38080: invalid format
+srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+Connection from 127.0.0.1 port 54148 on 127.0.0.1 port 2222 rdomain ""
+Connection closed by 127.0.0.1 port 54148 [preauth]
+srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+Connection from 127.0.0.1 port 45768 on 127.0.0.1 port 2222 rdomain ""
+Connection closed by 127.0.0.1 port 45768 [preauth]
+srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
