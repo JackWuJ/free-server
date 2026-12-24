@@ -1,14 +1,14 @@
 <!-- freeserver-status -->
 # free-server 状态
 
-> 更新时间：2026-12-24 20:39 UTC（每次启动/隧道重连自动更新）
+> 更新时间：2026-12-24 21:29 UTC（每次启动/隧道重连自动更新）
 
 | 项目 | 值 |
 |---|---|
 | 网页终端 | https://initiative-imagine-regard-intranet.trycloudflare.com |
 | 用户名 | `jack` |
 | 密码 | `3a9c311a09072a2c` |
-| SSH | `ssh -p 40935 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@jozza-20-102-46-148.run.pinggy-free.link` |
+| SSH | `ssh -p 34233 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@jqnpr-20-102-46-148.run.pinggy-free.link` |
 | 机器 | 4 vCPU · 15Gi 内存 · 86G 可用磁盘 |
 
 > 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。
