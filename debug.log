@@ -22,13 +22,20 @@ LISTEN 0      128          0.0.0.0:8080       0.0.0.0:*    users:(("ttyd",pid=26
 == procs ==
 2640 /tmp/free-server/ttyd -p 8080 -c jack:3c43c02cd1f6eecd -W -t fontSize 15 bash
 2647 /tmp/free-server/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
-3624 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
+4440 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
 == pinggy.log ==
 Pseudo-terminal will not be allocated because stdin is not a terminal.
 Warning: Permanently added '[a.pinggy.io]:443' (RSA) to the list of known hosts.
-Allocated port 7 for remote forward to localhost:2222
+Allocated port 5 for remote forward to localhost:2222
 You are not authenticated.
 Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
-tcp://gmowz-128-85-47-114.run.pinggy-free.link:36193
+tcp://sdaul-128-85-47-114.run.pinggy-free.link:43217
 == sshd.log (live) ==
 Server listening on 0.0.0.0 port 2222.
+Connection from 127.0.0.1 port 33360 on 127.0.0.1 port 2222 rdomain ""
+kex_exchange_identification: client sent invalid protocol identifier "CONNECT api.ipinfo.io:443 HTTP/1.1"
+banner exchange: Connection from 127.0.0.1 port 33360: invalid format
+srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+Connection from 127.0.0.1 port 33376 on 127.0.0.1 port 2222 rdomain ""
+kex_exchange_identification: banner line contains invalid characters
+banner exchange: Connection from 127.0.0.1 port 33376: invalid format
