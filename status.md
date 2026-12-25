@@ -1,14 +1,14 @@
 <!-- freeserver-status -->
 # free-server 状态
 
-> 更新时间：2026-12-25 06:32 UTC（每次启动/隧道重连自动更新）
+> 更新时间：2026-12-25 07:22 UTC（每次启动/隧道重连自动更新）
 
 | 项目 | 值 |
 |---|---|
 | 网页终端 | https://very-costa-rebound-charged.trycloudflare.com |
 | 用户名 | `jack` |
 | 密码 | `3c43c02cd1f6eecd` |
-| SSH | `ssh -p 39127 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@ejjhe-128-85-47-114.run.pinggy-free.link` |
+| SSH | `ssh -p 36193 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@gmowz-128-85-47-114.run.pinggy-free.link` |
 | 机器 | 4 vCPU · 15Gi 内存 · 86G 可用磁盘 |
 
 > 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。
