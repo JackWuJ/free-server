@@ -1,14 +1,14 @@
 <!-- freeserver-status -->
 # free-server 状态
 
-> 更新时间：2026-12-26 20:08 UTC（每次启动/隧道重连自动更新）
+> 更新时间：2026-12-26 20:58 UTC（每次启动/隧道重连自动更新）
 
 | 项目 | 值 |
 |---|---|
 | 网页终端 | https://sink-marijuana-gnu-compatibility.trycloudflare.com |
 | 用户名 | `jack` |
 | 密码 | `c501e7485a62cb94` |
-| SSH | `ssh -p 46009 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@nyind-52-183-222-118.run.pinggy-free.link` |
+| SSH | `ssh -p 41135 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@adfef-52-183-222-118.run.pinggy-free.link` |
 | 机器 | 4 vCPU · 15Gi 内存 · 86G 可用磁盘 |
 
 > 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。
