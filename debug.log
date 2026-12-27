@@ -1,46 +1,34 @@
 == id ==
 uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),112(docker),999(systemd-journal)
 == home ==
-drwxr-x--- 12 runner runner 4096 Dec 26 15:46 /home/runner
-drwx------  2 runner runner 4096 Dec 26 15:46 /home/runner/.ssh
+drwxr-x--- 12 runner runner 4096 Dec 27 02:48 /home/runner
+drwx------  2 runner runner 4096 Dec 27 02:48 /home/runner/.ssh
 total 12
-drwx------  2 runner runner 4096 Dec 26 15:46 .
-drwxr-x--- 12 runner runner 4096 Dec 26 15:46 ..
--rw-------  1 runner runner   89 Dec 26 15:46 authorized_keys
+drwx------  2 runner runner 4096 Dec 27 02:48 .
+drwxr-x--- 12 runner runner 4096 Dec 27 02:48 ..
+-rw-------  1 runner runner   89 Dec 27 02:48 authorized_keys
 == passwd ==
 runner:x:1001:1001::/home/runner:/bin/bash
 == shadow ==
 runner:*
 == sshd ==
-1213 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
-2333 sshd: /usr/sbin/sshd -f /tmp/free-server/sshd_config -E /tmp/free-server/sshd.log [listener] 0 of 10-100 startups
+1216 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+2346 sshd: /usr/sbin/sshd -f /tmp/free-server/sshd_config -E /tmp/free-server/sshd.log [listener] 0 of 10-100 startups
 == sshd.log ==
 Server listening on 0.0.0.0 port 2222.
 == listen ==
+LISTEN 0      128          0.0.0.0:8080       0.0.0.0:*    users:(("ttyd",pid=2380,fd=12))      
 LISTEN 0      128          0.0.0.0:2222       0.0.0.0:*                                         
-LISTEN 0      128          0.0.0.0:8080       0.0.0.0:*    users:(("ttyd",pid=2368,fd=12))      
 == procs ==
-2368 /tmp/free-server/ttyd -p 8080 -c jack:c501e7485a62cb94 -W -t fontSize 15 bash
-2374 /tmp/free-server/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
-8218 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
+2361 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
+2380 /tmp/free-server/ttyd -p 8080 -c jack:a82875b9c8d18441 -W -t fontSize 15 bash
+2387 /tmp/free-server/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
 == pinggy.log ==
 Pseudo-terminal will not be allocated because stdin is not a terminal.
 Warning: Permanently added '[a.pinggy.io]:443' (RSA) to the list of known hosts.
-Allocated port 1 for remote forward to localhost:2222
+Allocated port 4 for remote forward to localhost:2222
 You are not authenticated.
 Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
-tcp://adfef-52-183-222-118.run.pinggy-free.link:41135
+tcp://hppnw-64-236-133-102.run.pinggy-free.link:42619
 == sshd.log (live) ==
 Server listening on 0.0.0.0 port 2222.
-Connection from 127.0.0.1 port 50760 on 127.0.0.1 port 2222 rdomain ""
-kex_exchange_identification: client sent invalid protocol identifier "GET http://172.235.48.89:80/ HTTP/1.0"
-banner exchange: Connection from 127.0.0.1 port 50760: invalid format
-srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
-Connection from 127.0.0.1 port 49248 on 127.0.0.1 port 2222 rdomain ""
-kex_exchange_identification: client sent invalid protocol identifier "GET http://172.235.48.89:80/ HTTP/1.0"
-banner exchange: Connection from 127.0.0.1 port 49248: invalid format
-srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
-Connection from 127.0.0.1 port 59018 on 127.0.0.1 port 2222 rdomain ""
-kex_exchange_identification: client sent invalid protocol identifier "GET http://172.235.48.89:80/ HTTP/1.0"
-banner exchange: Connection from 127.0.0.1 port 59018: invalid format
-srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
