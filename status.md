@@ -1,14 +1,14 @@
 <!-- freeserver-status -->
 # free-server 状态
 
-> 更新时间：2026-12-28 13:36 UTC（每次启动/隧道重连自动更新）
+> 更新时间：2026-12-28 14:26 UTC（每次启动/隧道重连自动更新）
 
 | 项目 | 值 |
 |---|---|
 | 网页终端 | https://sep-awarded-tumor-linda.trycloudflare.com |
 | 用户名 | `jack` |
 | 密码 | `dea8708a02b7de21` |
-| SSH | `ssh -p 43935 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@wpdtv-20-109-39-217.run.pinggy-free.link` |
+| SSH | `ssh -p 45357 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@ebuko-20-109-39-217.run.pinggy-free.link` |
 | 机器 | 4 vCPU · 15Gi 内存 · 86G 可用磁盘 |
 
 > 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。
