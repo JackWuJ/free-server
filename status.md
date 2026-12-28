@@ -1,14 +1,14 @@
 <!-- freeserver-status -->
 # free-server 状态
 
-> 更新时间：2026-12-28 08:53 UTC（每次启动/隧道重连自动更新）
+> 更新时间：2026-12-28 08:54 UTC（每次启动/隧道重连自动更新）
 
 | 项目 | 值 |
 |---|---|
 | 网页终端 | https://sit-multiple-preceding-practitioners.trycloudflare.com |
 | 用户名 | `jack` |
 | 密码 | `6f3f2d435799b2c6` |
-| SSH | `ssh -p 35485 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@ywumu-52-242-220-50.run.pinggy-free.link` |
+| SSH | `ssh -p 32947 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@iqwwp-52-242-220-50.run.pinggy-free.link` |
 | 机器 | 4 vCPU · 15Gi 内存 · 86G 可用磁盘 |
 
 > 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。
