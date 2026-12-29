@@ -1,14 +1,14 @@
 <!-- freeserver-status -->
 # free-server 状态
 
-> 更新时间：2026-12-29 18:46 UTC（每次启动/隧道重连自动更新）
+> 更新时间：2026-12-29 21:22 UTC（每次启动/隧道重连自动更新）
 
 | 项目 | 值 |
 |---|---|
-| 网页终端 | https://trembl-clocks-graduation-asylum.trycloudflare.com |
+| 网页终端 | https://whilst-scenic-wallpapers-printer.trycloudflare.com |
 | 用户名 | `jack` |
-| 密码 | `cdaaf03f298ad20e` |
-| SSH | `ssh -p 35263 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@vbzwo-13-71-227-226.run.pinggy-free.link` |
+| 密码 | `6cc4edccef132961` |
+| SSH | `ssh -p 35541 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@hfmws-52-250-243-64.run.pinggy-free.link` |
 | 机器 | 4 vCPU · 15Gi 内存 · 86G 可用磁盘 |
 
 > 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。
