@@ -1,34 +1,33 @@
 == id ==
 uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),112(docker),999(systemd-journal)
 == home ==
-drwxr-x--- 12 runner runner 4096 Dec 29 21:22 /home/runner
-drwx------  2 runner runner 4096 Dec 29 21:22 /home/runner/.ssh
+drwxr-x--- 12 runner runner 4096 Dec 30 09:35 /home/runner
+drwx------  2 runner runner 4096 Dec 30 09:35 /home/runner/.ssh
 total 12
-drwx------  2 runner runner 4096 Dec 29 21:22 .
-drwxr-x--- 12 runner runner 4096 Dec 29 21:22 ..
--rw-------  1 runner runner   89 Dec 29 21:22 authorized_keys
+drwx------  2 runner runner 4096 Dec 30 09:35 .
+drwxr-x--- 12 runner runner 4096 Dec 30 09:35 ..
+-rw-------  1 runner runner   89 Dec 30 09:35 authorized_keys
 == passwd ==
 runner:x:1001:1001::/home/runner:/bin/bash
 == shadow ==
 runner:*
 == sshd ==
-1199 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
-2424 sshd: /usr/sbin/sshd -f /tmp/free-server/sshd_config -E /tmp/free-server/sshd.log [listener] 0 of 10-100 startups
+1026 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+2141 sshd: /usr/sbin/sshd -f /tmp/free-server/sshd_config -E /tmp/free-server/sshd.log [listener] 0 of 10-100 startups
 == sshd.log ==
 Server listening on 0.0.0.0 port 2222.
 == listen ==
 LISTEN 0      128          0.0.0.0:2222       0.0.0.0:*                                         
-LISTEN 0      128          0.0.0.0:8080       0.0.0.0:*    users:(("ttyd",pid=2455,fd=12))      
+LISTEN 0      128          0.0.0.0:8080       0.0.0.0:*    users:(("ttyd",pid=2173,fd=12))      
 == procs ==
-2455 /tmp/free-server/ttyd -p 8080 -c jack:6cc4edccef132961 -W -t fontSize 15 bash
-2462 /tmp/free-server/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
-7663 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
+2173 /tmp/free-server/ttyd -p 8080 -c jack:b51feb2d89f02af6 -W -t fontSize 15 bash
+2179 /tmp/free-server/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
 == pinggy.log ==
 Pseudo-terminal will not be allocated because stdin is not a terminal.
 Warning: Permanently added '[a.pinggy.io]:443' (RSA) to the list of known hosts.
-Allocated port 1 for remote forward to localhost:2222
-You are not authenticated.
-Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
-tcp://eecuj-52-250-243-64.run.pinggy-free.link:38033
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+tcp@a.pinggy.io: Permission denied (publickey,password).
 == sshd.log (live) ==
 Server listening on 0.0.0.0 port 2222.
