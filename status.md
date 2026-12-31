@@ -1,14 +1,14 @@
 <!-- freeserver-status -->
 # free-server 状态
 
-> 更新时间：2026-12-31 11:55 UTC（每次启动/隧道重连自动更新）
+> 更新时间：2026-12-31 15:29 UTC（每次启动/隧道重连自动更新）
 
 | 项目 | 值 |
 |---|---|
-| 网页终端 | https://game-compaq-adoption-mid.trycloudflare.com |
+| 网页终端 | https://defines-administrative-thrown-intermediate.trycloudflare.com |
 | 用户名 | `jack` |
-| 密码 | `b1e088134f0a7407` |
-| SSH | `ssh -p 40689 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@mclhh-4-155-175-214.run.pinggy-free.link` |
+| 密码 | `1f1384f45bf6b096` |
+| SSH | `ssh -p 44195 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@flcns-52-161-82-123.run.pinggy-free.link` |
 | 机器 | 4 vCPU · 15Gi 内存 · 86G 可用磁盘 |
 
 > 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。
