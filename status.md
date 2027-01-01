@@ -1,14 +1,14 @@
 <!-- freeserver-status -->
 # free-server 状态
 
-> 更新时间：2027-01-01 16:30 UTC（每次启动/隧道重连自动更新）
+> 更新时间：2027-01-01 20:07 UTC（每次启动/隧道重连自动更新）
 
 | 项目 | 值 |
 |---|---|
-| 网页终端 | https://rip-remove-gem-took.trycloudflare.com |
+| 网页终端 | https://prisoners-council-debate-pty.trycloudflare.com |
 | 用户名 | `jack` |
-| 密码 | `7dba3f1b24c3b06e` |
-| SSH | `ssh -p 38331 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@hrqyi-20-110-167-179.run.pinggy-free.link` |
+| 密码 | `23eb547e0ec79eb4` |
+| SSH | `ssh -p 42357 -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 runner@yksbt-4-149-237-163.run.pinggy-free.link` |
 | 机器 | 4 vCPU · 15Gi 内存 · 86G 可用磁盘 |
 
 > 网页终端地址在本次运行期间固定；SSH 走 Pinggy 免费隧道（约 60 分钟换一次地址，自动重连后本文件会更新）。
