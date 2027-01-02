@@ -22,13 +22,13 @@ LISTEN 0      128          0.0.0.0:2222       0.0.0.0:*
 == procs ==
 2181 /tmp/free-server/ttyd -p 8080 -c jack:e304c9d863054f4d -W -t fontSize 15 bash
 2187 /tmp/free-server/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
-3155 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
+3971 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -R0:localhost:2222 tcp@a.pinggy.io
 == pinggy.log ==
 Pseudo-terminal will not be allocated because stdin is not a terminal.
 Warning: Permanently added '[a.pinggy.io]:443' (RSA) to the list of known hosts.
-Allocated port 4 for remote forward to localhost:2222
+Allocated port 2 for remote forward to localhost:2222
 You are not authenticated.
 Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
-tcp://blhda-40-67-183-131.run.pinggy-free.link:37969
+tcp://svmvk-40-67-183-131.run.pinggy-free.link:39847
 == sshd.log (live) ==
 Server listening on 0.0.0.0 port 2222.
